@@ -63,7 +63,8 @@ header {
 
 /* Main Layout */
 .container {
-  max-width: 1300px;
+  max-width: 1200px;
+  width: 100%;
   margin: 2.5rem auto;
   padding: 0 1.5rem;
   flex: 1;
@@ -79,7 +80,7 @@ h1 {
 .subtitle {
   color: #555;
   font-size: 1.1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 /* Home Page Image & Button */
@@ -105,6 +106,10 @@ h1 {
   background-color: #0066cc;
   color: #fff;
   text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
   padding: 0.8rem 1.6rem;
   font-weight: 600;
   border-radius: 8px;
@@ -116,34 +121,141 @@ h1 {
   transform: translateY(-2px);
 }
 
-/* Projects Grid */
+/* Horizontal 3-Column Projects Grid */
 .projects-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  text-align: left;
+}
+
+/* Stack cards on smaller screens/tablets */
+@media (max-width: 900px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-card {
   background: #ffffff;
-  padding: 1.25rem;
+  padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .project-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: #e6f0fa;
+  color: #0066cc;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
 }
 
 .project-card h3 {
+  font-size: 1.4rem;
+  color: #1a252f;
+  margin-bottom: 0.75rem;
+}
+
+.project-desc {
+  color: #555;
+  font-size: 0.98rem;
+  margin-bottom: 1.75rem;
+  flex-grow: 1;
+}
+
+.view-btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* Popup Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(15, 23, 30, 0.75);
+  backdrop-filter: blur(3px);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: 440px;
+  width: 100%;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+  color: #1a252f;
+  font-size: 1.25rem;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #666;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+
+.close-btn:hover {
   color: #1a252f;
 }
 
-.project-card iframe {
+.modal-body {
+  display: flex;
+  justify-content: center;
+}
+
+.modal-body iframe {
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   max-width: 100%;
 }
 
