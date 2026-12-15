@@ -20,29 +20,92 @@
 
   <main class="container">
     <h1>My App Lab Projects</h1>
-    <p class="subtitle">Interact with my apps directly in your browser below.</p>
+    <p class="subtitle">Click "View Project" on any card below to launch and play the app.</p>
 
+    <!-- Horizontal 3-Card Grid -->
     <div class="projects-grid">
+      
+      <!-- Card 1 -->
       <div class="project-card">
-        <h3>Project 1</h3>
-        <iframe width="392" height="620" src="https://studio.code.org/projects/applab/0f076703-23e9-46f8-9384-f13bea9ff0a0/embed" title="App Lab Project 1"></iframe>
+        <div class="card-badge">App Lab #1</div>
+        <h3>Project One</h3>
+        <p class="project-desc">Add a short description of what your first app does, how to play it, or what inspired you to build it.</p>
+        <button class="btn view-btn" onclick="openProject('Project One', 'https://studio.code.org/projects/applab/0f076703-23e9-46f8-9384-f13bea9ff0a0/embed')">
+          View Project
+        </button>
       </div>
 
+      <!-- Card 2 -->
       <div class="project-card">
-        <h3>Project 2</h3>
-        <iframe width="392" height="620" src="https://studio.code.org/projects/applab/87b2d935-e651-412b-bc33-512e344bf48d/embed" title="App Lab Project 2"></iframe>
+        <div class="card-badge">App Lab #2</div>
+        <h3>Project Two</h3>
+        <p class="project-desc">Add a short description of your second app here. Explain the main features or challenges you solved.</p>
+        <button class="btn view-btn" onclick="openProject('Project Two', 'https://studio.code.org/projects/applab/87b2d935-e651-412b-bc33-512e344bf48d/embed')">
+          View Project
+        </button>
       </div>
 
+      <!-- Card 3 -->
       <div class="project-card">
-        <h3>Project 3</h3>
-        <iframe width="392" height="620" src="https://studio.code.org/projects/applab/963c5a40-0d89-4606-8def-43ee4a3a5a8a/embed" title="App Lab Project 3"></iframe>
+        <div class="card-badge">App Lab #3</div>
+        <h3>Project Three</h3>
+        <p class="project-desc">Add a short description of your third app here so visitors know what to expect before launching it.</p>
+        <button class="btn view-btn" onclick="openProject('Project Three', 'https://studio.code.org/projects/applab/963c5a40-0d89-4606-8def-43ee4a3a5a8a/embed')">
+          View Project
+        </button>
       </div>
+
     </div>
   </main>
+
+  <!-- Project Popup Modal -->
+  <div id="projectModal" class="modal" onclick="closeModalOutside(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Project Title</h3>
+        <button class="close-btn" onclick="closeProject()" aria-label="Close popup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <iframe id="projectFrame" width="392" height="620" src="" title="Code.org App Lab Project"></iframe>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <p>&copy; 2026 Evan Short Bull. Built & hosted on GitHub.</p>
   </footer>
+
+  <!-- Popup JavaScript -->
+  <script>
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const projectFrame = document.getElementById('projectFrame');
+
+    function openProject(title, url) {
+      modalTitle.textContent = title;
+      projectFrame.src = url;
+      modal.classList.add('show');
+    }
+
+    function closeProject() {
+      modal.classList.remove('show');
+      // Clears the iframe src so audio/animations stop when closed
+      projectFrame.src = '';
+    }
+
+    function closeModalOutside(event) {
+      if (event.target === modal) {
+        closeProject();
+      }
+    }
+
+    // Allows closing the popup with the Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && modal.classList.contains('show')) {
+        closeProject();
+      }
+    });
+  </script>
 
 </body>
 </html>
